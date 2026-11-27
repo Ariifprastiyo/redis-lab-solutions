@@ -3,6 +3,7 @@
 Exercise 2: FIXED - Dengan format role yang benar dari curl
 """
 
+import os
 import requests
 from requests.auth import HTTPBasicAuth
 import urllib3
@@ -10,8 +11,8 @@ import json
 
 urllib3.disable_warnings()
 
-API_BASE = "https://re-cluster1.ps-redislabs.org:9443"
-AUTH = HTTPBasicAuth("admin@rl.org", "5yxQH3o")
+API_BASE = os.getenv("RE_API_BASE", "https://localhost:9443")
+AUTH = HTTPBasicAuth(os.environ["RE_ADMIN_USER"], os.environ["RE_ADMIN_PASSWORD"])
 HEADERS = {"Content-Type": "application/json"}
 
 def print_header(title):
@@ -67,7 +68,7 @@ def create_user(email, name, role):
         "email": email,
         "name": name,
         "role": role,
-        "password": "TempPass123!"
+        "password": os.environ["RE_NEW_USER_PASSWORD"]
     }
     
     response = requests.post(

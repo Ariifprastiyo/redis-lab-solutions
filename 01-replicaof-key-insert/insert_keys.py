@@ -3,16 +3,17 @@
 Exercise 1: FIX - Insert 100 keys with correct format 'key:1' to 'key:100'
 """
 
+import os
 import redis
 import time
 
 # ========================================================================
 # KONFIGURASI
 # ========================================================================
-SOURCE_HOST = '172.16.22.21'
-SOURCE_PORT = 12000
-REPLICA_HOST = '172.16.22.22'
-REPLICA_PORT = 12001
+SOURCE_HOST = os.getenv('SOURCE_HOST', 'localhost')
+SOURCE_PORT = int(os.getenv('SOURCE_PORT', '12000'))
+REPLICA_HOST = os.getenv('REPLICA_HOST', 'localhost')
+REPLICA_PORT = int(os.getenv('REPLICA_PORT', '12001'))
 # ========================================================================
 
 def print_header(title):

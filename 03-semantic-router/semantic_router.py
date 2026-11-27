@@ -3,6 +3,7 @@
 Exercise 3: Semantic Router with Redis - FIXED VERSION with Search Index
 """
 
+import os
 import redis
 import time
 import sys
@@ -10,8 +11,8 @@ import sys
 # ============================================================================
 # KONFIGURASI - UPDATE DENGAN IP DATABASE ANDA!
 # ============================================================================
-SEMANTIC_DB_HOST = '172.16.22.23'  # GANTI dengan IP semantic-db Anda
-SEMANTIC_DB_PORT = 14000
+SEMANTIC_DB_HOST = os.getenv('SEMANTIC_DB_HOST', 'localhost')
+SEMANTIC_DB_PORT = int(os.getenv('SEMANTIC_DB_PORT', '14000'))
 # ============================================================================
 
 # Route definitions with more keywords
